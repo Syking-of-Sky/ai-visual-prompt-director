@@ -4,21 +4,20 @@
 
 ## 中文介绍
 
-`ai-video-prompt-director` 是一个统一的 AI 视觉提示词 skill，整合了：
+`ai-video-prompt-director` 是一套面向生成式视觉创作的提示词编排系统。
 
-- 图像提示词工程：生图、修图、重绘、超分、细节重建、去除还原、材质增强、场景重构、特效叠加和多图合成
-- AI Video Prompt Director：图生视频、角色 PV、广告、动画短片、游戏宣传片和镜头脚本
-- 图像到视频复合流程：先建立稳定的角色/场景参考图，再基于该图设计动作、运镜、连续性和声音
+它将模糊的创意意图，转译为结构严谨、逻辑清晰、可执行、可复用的视觉指令，贯通从角色设定、画面构建到动态影像表达的完整创作链路。系统以参考图为视觉锚点，结合主体一致性、构图关系、材质光照、镜头语言、时序节奏与声音设计，帮助创作者稳定地控制生成结果，让每一次创作都从“灵感描述”走向“可制作的视觉方案”。
+
+无论是打造具有辨识度的角色形象、构建统一的世界观画面，还是制作具有节奏与情绪推进的角色 PV，本 skill 都会根据任务目标自动选择合适的提示词结构，并在图像生成、图像编辑、图生视频与复合创作之间建立清晰的工作流。
 
 ### 核心能力
 
-- 根据任务自动分流到图像、视频或图像到视频复合流程
-- 从参考图提取角色身份、脸部、发型、服装、配饰、道具、色彩和空间关系
-- 使用图像任务分类、正向操作指令、填空、滑块、结构锚定和精简负面约束
-- 按精确时间码拆分视频镜头，描述景别、视角、动作、表情、运镜、转场和连续性
-- 设计 2D 动画、二次元插画 PV、赛璐璐、材质、色彩、光照、视差和运动节奏
-- 设计环境音、动作拟音、冲击音、转场音和包含 BPM 的非画面内音乐
-- 保持图像阶段和视频阶段的角色设计一致，不复制参考图中的水印、文字、边框或无关背景
+- **视觉意图编排**：将主题、情绪、风格和创意方向组织为可直接执行的生成指令
+- **角色与参考图锚定**：稳定提取脸部、发型、服装、配饰、道具、比例、色彩与空间关系，维护跨画面一致性
+- **图像创作控制**：覆盖生图、重绘、修图、超分、结构还原、材质转换、场景重构、特效叠加与多图合成
+- **动态影像设计**：将角色 PV、广告和动画短片拆解为有起承转合的时间轴、分镜、动作与运镜方案
+- **视听语言构建**：统一设计光影、材质、视差、环境音、动作拟音、音乐节奏与剪辑节点
+- **可控与可迭代**：通过参数、填空、模块化结构和精简约束，让提示词易于复用、调节与持续优化
 
 ### 使用方式
 
@@ -76,16 +75,16 @@ git clone https://github.com/Syking-of-Sky/ai-video-prompt-director.git \
 
 ## English
 
-`ai-video-prompt-director` is a unified AI visual prompt skill combining image prompting, image editing, and video-generation workflows.
+`ai-video-prompt-director` is a visual prompt orchestration system for generative image and video creation. It translates creative intent into structured, executable, reusable visual direction across character design, image construction, and cinematic motion.
 
 ### Capabilities
 
-- Route requests to image, video, or image-to-video composite workflows
-- Apply the image prompt framework for generation, editing, restoration, enhancement, compositing, and effects
-- Define subject identity, appearance, costume, accessories, props, personality, and reference-image roles
-- Break videos into time-coded shots with actions, expression changes, camera movement, transitions, and continuity
-- Design 2D anime illustration, cel animation, color, lighting, materials, parallax, motion rhythm, ambience, Foley, and music
-- Preserve the image anchor across image-to-video handoff without inheriting watermarks, labels, borders, or unrelated background details
+- **Visual intent orchestration**: Turn themes, moods, styles, and creative direction into executable generation prompts
+- **Reference and subject anchoring**: Preserve faces, hair, costumes, accessories, props, proportions, palettes, and spatial relationships
+- **Image creation control**: Support generation, editing, restoration, enhancement, material conversion, scene reconstruction, effects, and compositing
+- **Motion direction**: Build time-coded shots, character actions, camera language, transitions, and continuity for PVs, ads, and animated shorts
+- **Audiovisual structure**: Coordinate lighting, materials, parallax, ambience, Foley, music, and edit beats
+- **Reusable control**: Use parameters, placeholders, modular structures, and focused constraints for iteration and reuse
 
 ### Usage
 

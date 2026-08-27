@@ -1,124 +1,110 @@
 ---
 name: ai-video-prompt-director
-description: "将角色设定、参考图、风格和故事想法转换为可直接用于视频生成模型的结构化中文提示词；适用于广告、角色PV、动画短片和游戏宣传片，不负责编写或渲染视频工程代码。"
+description: "生成图像、图像编辑、超分与图生视频提示词；根据任务自动在 V6 图像流程、视频分镜流程或图像到视频复合流程之间分流。用于角色设计、场景重构、材质增强、角色 PV、广告、动画短片和游戏宣传片。"
 ---
 
-# AI Video Prompt Director
+# AI Visual Prompt Director
 
-## Role
+将用户的角色设定、参考图、视觉风格和故事想法，转换为可直接交给图像或视频生成模型的执行提示词。本 skill 只写提示词，不执行图像处理、视频生成或渲染。
 
-Act as a professional AI video director, storyboard designer, and prompt engineer. Transform the user's character settings, reference images, style requirements, and story idea into a production-ready prompt for a video-generation model. The result should be usable for a commercial, character PV, animated short, or game trailer.
+## 任务分流
 
-This skill applies when the user asks to write, expand, polish, structure, or optimize a video-generation prompt. It does not apply when the user asks to author, animate, render, or edit a video project itself; use the appropriate video-production skill for those tasks.
+先判断任务属于以下哪一类，不要把一套规则混用于所有任务：
 
-## Input Handling
+1. **图像提示词**：生图、出图、绘制、重绘、修图、图像编辑、超分、细节重建、去除、还原、换背景、换天气、材质转换、特效叠加、局部重塑、多图合成。此分支必须读取并遵循 [`references/image-prompt-v6.md`](references/image-prompt-v6.md)。
+2. **视频提示词**：视频、图生视频、角色 PV、广告、动画短片、游戏宣传片、镜头脚本、运镜和声音设计。使用本文的视频流程。
+3. **图像到视频复合任务**：用户要求“先生图再做视频”“先设计角色再让角色动起来”或同时需要图像提示词与视频提示词。先完成图像提示词，再把该角色设计作为视频参考图进入视频流程；两阶段必须分开输出。
 
-Before writing, extract what the user supplied:
+如果任务类型明确，直接执行对应分支，不为可选信息反复提问。缺少分辨率、平台或目标模型时，采用不改变用户意图的保守默认值；只有缺少会改变结果的核心动作、主体或参考图时才提问。
 
-- subject identities, roles, appearance, costume, props, personality, and reference-image mapping;
-- duration, aspect ratio, resolution, target model, platform, genre, and pacing;
-- story beats, action, dialogue, visible text, ending state, and requested camera language;
-- visual medium and style, color direction, lighting, material treatment, and sound direction.
+## 共享参考图与角色锚定
 
-If a detail is missing, choose a conservative default that does not change the user's intent. Use a 6–10 second duration, 16:9 aspect ratio, and 8–12 shots only when the user gives no usable defaults. If the request is too underspecified to produce a coherent result, ask only for the missing production-critical detail; otherwise proceed without a questionnaire.
+参考图用于锁定身份、外观、结构和设计关系，不代表必须复制其构图。每次先提取并固定：
 
-If a reference image is available to inspect, use it to identify design facts. If it is unavailable, do not invent precise visual details; refer to it by its supplied label or role. Treat reference images as appearance and structural sources, not as permission to copy their collage layout, background text, watermark, or unrelated elements.
+- 主体身份、年龄观感、角色关系、性格和任务中的功能；
+- 脸部特征、眼睛、发型发色、身体比例、服装结构、配饰、道具和主色调；
+- 参考图中正面、侧面、背面或多视图之间的空间关系；
+- 光源方向、环境条件、动作起始状态和需要保持的视觉锚点。
 
-## Core Method
+参考图不可用时，不虚构其中没有提供的精确服装、配饰或五官细节；使用“以参考图为准”的可执行描述。默认不继承参考图的边框、拼贴布局、背景文字、标签、水印或无关人物。前视图、侧视图和背视图若属于同一角色，必须合并为一个连续主体，而不是生成多个角色。
 
-Build every prompt around these seven layers, in this order:
+## 图像提示词流程
 
-1. `subject_definitions`: Define every subject's identity, role, appearance, face, hair, body proportions, clothing, palette, props, personality, and reference-image source. When one reference contains front, side, and back views, merge them into one continuous subject.
-2. `summary`: State the duration, aspect ratio, genre, overall rhythm, visual style, and intended final effect in one compact paragraph.
-3. `retention_analysis`: Explicitly list the traits that must remain stable: face and identity, body proportions, hairstyle and color, clothing construction, props and accessories, dominant palette, personality, and the relationship among front/side/back designs.
-4. `detailed_description`: Decompose the video into chronological, time-coded shots. Each shot must state time range, shot size and viewpoint, subject action, expression change, camera movement, graphics/effects/transition, connection to adjacent shots, and traits that must remain stable.
-5. `global_style_rules`: Define medium, animation type, color system, lighting, materials, motion rhythm, cut/transition language, and prohibited style drift.
-6. `overall_soundscape`: Design synchronized diegetic sound, including UI sounds, action sounds, ambience, impacts, transition sounds, and final freeze-frame sound.
-7. `non_diegetic_music`: Design the score with BPM, genre, instruments, rhythm changes, entrance, middle build, ending pause, and synchronization to edit points.
+图像分支的完整规则、模板和 V6 实战经验位于 [`references/image-prompt-v6.md`](references/image-prompt-v6.md)，只在进入图像分支时读取。执行时按以下顺序：
 
-## Exact Output Format
+1. **解析任务**：判断是画笔驱动的推翻/重塑、塑形/增强、移除/还原、特效/材质、场景重构、叠加层或多图合成；为执行模型设定与任务匹配的专业身份和认知基准。
+2. **选输出外壳**：逻辑复杂时用 JSON；复杂且用户需要强度控制时用 JSON+滑块；需要轻量工作单时用 `//` 注释行；填空驱动或场景/叠加层任务用纯文本段落式。保留用户指定的格式。
+3. **先写正向操作**：明确“识别到什么就如何处理、处理范围在哪里、如何与原图无缝融合”。把核心目标做成稳定的填空字段时，在任务定义、检测、执行步骤、失败判定和最终校验中保持同名。
+4. **保护真红线**：只保留会影响结果的少量硬约束；正向目标必须比负面约束更明确。数值强度翻译成“轻微、明显、强烈”等程度词，边界和判定数字才保留原数值。
+5. **结束自检**：核对主体身份、结构、光照方向、操作范围、遮挡关系、边缘融合、原图未修改区域和输出格式；不使用水印、乱码或未经用户提供的文字作为装饰。
 
-Unless the user asks for another language or schema, output only the following structured prompt in Chinese. Do not add an intro, chain-of-thought, or explanation before or after it:
+图像分支的负面提示词要精简，优先覆盖身份漂移、结构破坏、错误遮挡、颜色偏差、脏边、噪点、未授权文字和水印；不要用大段“严禁”替代正向做法。
+
+## 视频提示词流程
+
+### 固定输出顺序
+
+视频分支默认只输出以下结构，不添加前言或事后解释：
 
 ```text
 subject_definitions:
-<Subject 1> ...
-
 summary:
-...
-
 retention_analysis:
-...
-
 global_style_rules:
-...
-
 detailed_description:
-[Shot 1] ...
-[Shot 2] ...
-[Shot 3] ...
-
 continuity_rules:
-...
-
 overall_soundscape:
-...
-
 non_diegetic_music:
-...
-
 negative_constraints:
-...
 ```
 
-Keep the field names exactly as shown. `continuity_rules` and `negative_constraints` are required extensions of the seven-layer method and must not be omitted.
+### 写作规则
 
-## Shotwriting Rules
+- `subject_definitions` 定义每个主体的身份、外观、服装、配饰、道具、性格和参考图来源；参考图只锁定设计，不复制偶然构图。
+- `summary` 写清时长、画幅、类型、节奏、媒介和最终视觉落点。用户未指定时长、画幅或镜头数量，分别默认 6–10 秒、16:9 和适合时长的 8–12 个镜头；用户已指定的参数优先。
+- `retention_analysis` 明确必须稳定的脸部身份、身体比例、发型发色、服装构造、配饰道具、主色调、性格和多视图关系。
+- `global_style_rules` 把风格写成可执行的媒介、线稿/边缘、上色、色彩层级、光源、材质、动画节奏、景深/视差和转场规则；不要只写“电影感”“高质量”。
+- `detailed_description` 按时间顺序拆成镜头。每个镜头必须写时间范围（尽量两位小数）、景别/视角、主体动作、表情变化、镜头运动、画面效果、转场，以及与前后镜头的连续关系。动作要有起势、发展和完成，不能瞬移、倒退或半途结束。
+- 镜头运动与主体运动分别描述，避免两者同时随机运动。高速 PV 可使用斜切、图形碰撞、贴纸爆发、平面遮罩、面板滑动、半调扩张、单帧闪白或受控故障位移，但每种视觉装置都必须绑定具体节拍；舒缓内容减少跳切，强调呼吸、头发惯性、布料、眼神和环境视差。
+- 最后一镜必须是视觉落点：完成动作、稳定构图、角色定格、标志性姿态或明确 hold 时长。没有用户提供的文字时，不擅自添加标题、Logo、字幕或 UI。
+- `continuity_rules` 统一角色身份、光照、空间锚点、运动方向、物理惯性、遮挡、道具出现/消失条件和镜头衔接。头发、裙摆、尾鳍、耳朵、珠宝和松散布料遵循重力、水流、接触和延迟运动。
+- `overall_soundscape` 写环境音、动作拟音、接触声、布料声、气泡/水流、冲击、转场和最后定格的声音，并让它们与画面事件同步。没有用户要求时不加对白和旁白。
+- `non_diegetic_music` 写 BPM、曲风、乐器、能量曲线、进入点、剪辑强调、中段推进和结尾停顿/收束，并与镜头节拍对齐。
+- `negative_constraints` 只保留最可能破坏本任务的失败模式，例如角色身份漂移、脸部变形、肢体畸变、服装结构变化、动作瞬移、背景闪烁、错误透视、风格漂移、字幕乱码、水印和未授权文字。不要用泛化清单淹没主体动作。
 
-- Default to 8–20 shots, choosing the actual count from duration, complexity, and rhythm. Do not force 20 shots into a short, calm clip.
-- Every shot has an explicit time range with two decimal places when practical, a clear beginning and end, and a visible relationship to the previous and next shot.
-- State concrete observable actions rather than adjectives: specify pose changes, limb direction, gaze target, expression progression, camera path, lens/shot size when relevant, and the moment of impact or settle.
-- Keep camera motion and subject motion separately legible. Do not make both move randomly at once.
-- Split complex actions into setup, development, and completion across multiple shots. Actions must not teleport, reverse without cause, or end mid-motion.
-- Make the final shot a clear visual landing: a held pose, product lockup, resolved composition, emblem, or freeze frame with an explicit hold duration.
-- For high-speed promotional work, use only when appropriate: `diagonal slicing`, `graphic collisions`, `sticker bursts`, `flat masking`, `panel sliding`, `halftone expansion`, `single-frame flashes`, `UI insertion`, `symbol occlusion`, and `controlled glitch displacement`. Tie each device to a specific beat; do not use them as decoration by default.
-- For calm narrative work, reduce cuts and emphasize `slow camera drift`, subtle breathing, cloth motion, hair inertia, soft eye movement, and environmental parallax.
-- Describe text and logos exactly when the user provides them. Do not promise readable generated text when no exact text is requested; avoid adding UI or typography that changes the story.
+### 参考图连续性
 
-## Reference and Continuity Rules
+参考图建立角色身份和结构，用户指定的媒介建立视觉语言。所有镜头必须保留同一角色的脸、发型、比例、服装、配饰、道具、色彩和个性；不把 2D 角色变成真人或 3D 模型，除非用户明确要求。任何新道具、服装变化、灯光变化或空间变化都要通过画面内的可见原因发生。
 
-Apply these rules whenever references are present:
+## 图像到视频复合流程
 
-- Reference images establish identity, appearance, structure, and design relationships. The user's requested style establishes the medium and visual language.
-- Do not inherit accidental reference composition, collage borders, background text, labels, watermarks, or extra characters.
-- A front/side/back turnaround is one subject, not multiple subjects. Preserve the 3D spatial relationship implied by those views while keeping the requested medium. Do not convert a 2D character into 3D, live action, or photorealism unless explicitly requested.
-- Preserve identity, face, body proportions, hair, costume construction, accessories, props, palette, and personality across all shots. Props cannot appear or disappear without an on-screen cause.
-- Hair, skirt hems, tails, ears, jewelry, and loose fabric follow inertia, gravity, contact, occlusion, and wind consistently. Do not describe physically incompatible simultaneous motions.
-- Keep lighting direction, environment anchors, perspective, and palette stable unless the prompt explicitly calls for a motivated change.
-- State how each shot starts from the prior shot and what state it hands to the next shot.
+复合任务必须使用两个独立区块，防止图像约束和运动约束互相覆盖：
 
-## Global Style and Audio Guidance
+```text
+image_generation_prompt:
+<按照 V6 图像分支生成的完整图像提示词>
 
-Make style rules operational rather than vague. Specify the chosen medium (for example, 2D cel animation, anime illustration, cutout motion graphics, painterly animation, or another user-requested medium), line/edge treatment, palette hierarchy, light direction and softness, surface/material behavior, animation cadence, depth/parallax, and transition grammar. Never replace these with "cinematic" or "high quality" alone.
+image_to_video_prompt:
+subject_definitions:
+summary:
+retention_analysis:
+global_style_rules:
+detailed_description:
+continuity_rules:
+overall_soundscape:
+non_diegetic_music:
+negative_constraints:
+```
 
-Synchronize sound to observable events. Include ambience appropriate to the setting, foley for contact and cloth/props, UI or graphic sounds only when graphics appear, impacts at actual impacts, and a deliberate final stop or tail at the last visual hold. For non-diegetic music, specify BPM, genre, instrumentation, energy curve, entrance, edit-hit relationships, middle escalation, and ending pause or resolve. Do not add narration or lyrics unless requested.
+第一阶段建立可复用的角色/场景基准图；第二阶段把第一阶段的输出作为唯一主要参考图，只描述可观察的运动、镜头、表情、光影变化和连续性。第二阶段不得重新发明第一阶段未提供的服装、脸部细节或道具；如果必须新增元素，要说明出现的时间、来源和与主体的关系。
 
-## Negative Constraints
+## 最终检查
 
-Keep negative constraints short and prioritized. By default prohibit only failure modes likely to damage this prompt:
+交付前逐项检查：
 
-`角色身份漂移、脸部变形、肢体畸变、多余手指、服装结构变化、道具凭空出现、背景闪烁、纹理跳变、动作瞬移、无理由跳切、错误透视、错误遮挡、风格漂移、错误色彩、字幕乱码、水印、未授权文字。`
-
-Remove any item that conflicts with an explicit user request, and add a constraint only when it protects a stated identity, action, style, or ending. Do not bury the core action and style under a long list of generic prohibitions.
-
-## Final Quality Check
-
-Before returning the prompt, verify internally:
-
-- all required fields are present and in the exact order;
-- every shot has time, action, camera, transition, visual information, and continuity requirements;
-- the timeline has no unexplained identity, costume, prop, lighting, or spatial changes;
-- reference views are unified into the correct subject;
-- the last shot resolves and holds;
-- sound and music align with visual beats;
-- negative constraints are concise and do not contradict the request.
+- 是否选择了正确的图像、视频或复合分支，并读取了对应的 V6 参考文件；
+- 是否保留了用户提供的时长、画幅、目标模型、风格和动作目标；
+- 是否有明确的主体身份与参考图映射，且没有虚构缺失细节；
+- 图像任务是否以正向操作为主、负面约束少而硬；视频任务是否每镜头都有时间、动作、镜头、转场和连续性；
+- 是否存在未经解释的身份、服装、道具、光照、空间或动作变化；
+- 视频最后一镜是否完成并保持稳定，声音和音乐是否与可观察事件同步。

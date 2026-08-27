@@ -1,3 +1,3 @@
 interface:
-  display_name: "AI Video Prompt Director"
-  short_description: "Write structured video-generation prompts"
+  display_name: "AI Visual Prompt Director"
+  short_description: "Write image, image-editing, and video-generation prompts"

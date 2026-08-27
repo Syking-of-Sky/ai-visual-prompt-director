@@ -1,34 +1,40 @@
-# AI Video Prompt Director
+# AI Visual Prompt Director
 
 中文 | [English](#english)
 
 ## 中文介绍
 
-`ai-video-prompt-director` 是一个面向 AI 视频生成的结构化提示词 skill。
-它将角色设定、参考图、视觉风格和故事想法，转换为可直接用于视频生成模型的完整制作提示词。
+`ai-video-prompt-director` 是一个统一的 AI 视觉提示词 skill，整合了：
 
-适用于：
-
-- 商业广告
-- 角色 PV
-- 动画短片
-- 游戏宣传片
-- 高速视觉宣传片
-- 舒缓叙事片
+- V6 图像提示词工程：生图、修图、重绘、超分、细节重建、去除还原、材质增强、场景重构、特效叠加和多图合成
+- AI Video Prompt Director：图生视频、角色 PV、广告、动画短片、游戏宣传片和镜头脚本
+- 图像到视频复合流程：先建立稳定的角色/场景参考图，再基于该图设计动作、运镜、连续性和声音
 
 ### 核心能力
 
-- 定义角色身份、外观、服装、配件、道具和参考图来源
-- 分析必须保持一致的角色特征与设计关系
-- 按精确时间码拆分连续镜头
-- 描述景别、视角、动作、表情、摄像机运动和转场
-- 设计画面媒介、色彩、光照、材质和运动节奏
-- 设计环境音、动作音、UI 音、冲击音和转场音
-- 设计包含 BPM、乐器和剪辑同步关系的非画面内音乐
-- 控制角色连续性、物理惯性、遮挡关系和最终视觉落点
-- 生成精简且有效的负面约束
+- 根据任务自动分流到图像、视频或图像到视频复合流程
+- 从参考图提取角色身份、脸部、发型、服装、配饰、道具、色彩和空间关系
+- 使用 V6 的任务分类、正向操作指令、填空、滑块、结构锚定和精简负面约束
+- 按精确时间码拆分视频镜头，描述景别、视角、动作、表情、运镜、转场和连续性
+- 设计 2D 动画、二次元插画 PV、赛璐璐、材质、色彩、光照、视差和运动节奏
+- 设计环境音、动作拟音、冲击音、转场音和包含 BPM 的非画面内音乐
+- 保持图像阶段和视频阶段的角色设计一致，不复制参考图中的水印、文字、边框或无关背景
 
-### 标准输出结构
+### 使用方式
+
+将本仓库作为 Codex skill 安装到本地 skills 目录，然后直接提出图像或视频提示词需求。例如：
+
+> 根据这张角色参考图，写一段 15 秒、16:9、二次元插画 PV 风格的图生视频提示词。角色是一位可爱的蓝发鲸鱼拟人萝莉，展示人物形象并在结尾定格。
+
+也可以提出复合任务：
+
+> 先根据角色设定生成一张统一的角色参考图，再基于这张图写一段 15 秒图生视频提示词。
+
+当用户要求“写生图提示词”“优化修图提示词”“写视频生成提示词”“做图生视频提示词”或类似任务时，skill 会自动选择对应分支。
+
+### 输出结构
+
+视频任务默认输出：
 
 ```text
 subject_definitions:
@@ -42,13 +48,22 @@ non_diegetic_music:
 negative_constraints:
 ```
 
-### 使用方式
+图像任务根据复杂度选择 V6 的 JSON、JSON+滑块、`//` 注释行或纯文本段落式格式。复合任务分为：
 
-将本仓库作为 Codex skill 安装到本地 skills 目录，然后直接提出视频提示词需求。例如：
+```text
+image_generation_prompt:
 
-> 根据这张角色参考图，写一段 15 秒、9:16、日式 2D 动画角色 PV 提示词。角色在雨夜街道中拔刀，最后定格在霓虹灯下。
+image_to_video_prompt:
+```
 
-当用户要求“写视频生成提示词”“扩写视频提示词”“优化视频提示词”或类似任务时，skill 会自动参与处理。
+### 文件结构
+
+```text
+SKILL.md                         # 总路由、共享规则、视频流程和复合流程
+references/image-prompt-v6.md   # V6 图像提示词完整规则
+references/workflow.md          # 图像到视频的阶段交接规则
+agents/openai.yaml              # Codex skill 界面信息
+```
 
 ### 安装
 
@@ -57,55 +72,30 @@ git clone https://github.com/Syking-of-Sky/ai-video-prompt-director.git \
   ~/.codex/skills/ai-video-prompt-director
 ```
 
-如果目标目录已存在，可以手动复制 `SKILL.md` 和 `agents/openai.yaml` 到对应的 skill 目录。
+如果目标目录已经存在，可以更新 `SKILL.md`、`references/` 和 `agents/openai.yaml`。
 
 ## English
 
-`ai-video-prompt-director` is a structured prompt-writing skill for AI video generation.
-It transforms character settings, reference images, visual direction, and story ideas into complete production prompts that can be used directly with video-generation models.
+`ai-video-prompt-director` is a unified AI visual prompt skill combining image prompting, image editing, and video-generation workflows.
 
-### Best For
+### Capabilities
 
-- Commercial advertisements
-- Character PVs and trailers
-- Animated short films
-- Game promotional videos
-- Fast-paced visual promos
-- Calm narrative sequences
-
-### Core Capabilities
-
+- Route requests to image, video, or image-to-video composite workflows
+- Apply the V6 image prompt framework for generation, editing, restoration, enhancement, compositing, and effects
 - Define subject identity, appearance, costume, accessories, props, personality, and reference-image roles
-- Analyze character and design traits that must remain consistent
-- Break the video into chronological shots with precise timecodes
-- Specify shot size, viewpoint, subject action, expression changes, camera movement, and transitions
-- Define the visual medium, animation type, color system, lighting, materials, and motion rhythm
-- Design ambience, Foley, UI sounds, impacts, transition sounds, and final freeze-frame audio
-- Design non-diegetic music with BPM, instrumentation, energy changes, and edit synchronization
-- Preserve identity, costume, props, physics, occlusion, spatial relationships, and the final visual landing
-- Produce concise and useful negative constraints
-
-### Standard Output Schema
-
-```text
-subject_definitions:
-summary:
-retention_analysis:
-global_style_rules:
-detailed_description:
-continuity_rules:
-overall_soundscape:
-non_diegetic_music:
-negative_constraints:
-```
+- Break videos into time-coded shots with actions, expression changes, camera movement, transitions, and continuity
+- Design 2D anime illustration, cel animation, color, lighting, materials, parallax, motion rhythm, ambience, Foley, and music
+- Preserve the image anchor across image-to-video handoff without inheriting watermarks, labels, borders, or unrelated background details
 
 ### Usage
 
-Install this repository as a Codex skill, then ask for a video-generation prompt. For example:
+Install this repository as a Codex skill and ask for an image prompt, video prompt, or both. For example:
 
-> Based on this character reference image, write a 15-second 9:16 Japanese 2D animated character PV prompt. The character draws a sword on a rainy night street and ends in a freeze frame under neon lights.
+> Based on this character reference image, write a 15-second 16:9 anime illustration character PV prompt. The subject is a cute blue-haired whale humanoid girl; showcase her design and end on a held pose.
 
-The skill is intended to activate for requests such as “write a video-generation prompt,” “expand this video prompt,” or “optimize this video prompt.”
+For a two-stage request:
+
+> First create a consistent character reference image prompt, then write a 15-second image-to-video prompt based on that image.
 
 ### Installation
 
@@ -113,8 +103,6 @@ The skill is intended to activate for requests such as “write a video-generati
 git clone https://github.com/Syking-of-Sky/ai-video-prompt-director.git \
   ~/.codex/skills/ai-video-prompt-director
 ```
-
-If the target directory already exists, copy `SKILL.md` and `agents/openai.yaml` into the corresponding skill directory.
 
 ## License
 

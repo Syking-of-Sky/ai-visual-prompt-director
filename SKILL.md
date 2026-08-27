@@ -1,5 +1,5 @@
 ---
-name: ai-video-prompt-director
+name: ai-visual-prompt-director
 description: "面向生成式视觉创作的提示词编排系统：将创意意图转化为图像、图像编辑、图生视频与复合创作的结构化视觉指令，自动分流并维护参考图一致性、镜头叙事与视听表达。"
 ---
 

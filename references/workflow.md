@@ -1,6 +1,6 @@
 # Image-to-Video Workflow
 
-This reference describes the handoff between the image branch and the video branch of `ai-video-prompt-director`.
+This reference describes the handoff between the image branch and the video branch of `ai-visual-prompt-director`.
 
 ## Stage 1: Establish the image anchor
 

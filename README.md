@@ -4,7 +4,7 @@
 
 ## 中文介绍
 
-`ai-video-prompt-director` 是一套面向生成式视觉创作的提示词编排系统。它把模糊的创意意图，转译成结构严谨、可执行、可复用的视觉指令，贯通角色设定、画面构建与动态影像表达的完整工作流。
+`ai-visual-prompt-director` 是一套面向生成式视觉创作的提示词编排系统。它把模糊的创意意图，转译成结构严谨、可执行、可复用的视觉指令，贯通角色设定、画面构建与动态影像表达的完整工作流。
 
 > 一句话定位：为图像、图像编辑、图生视频和复合创作提供统一的提示词架构。
 
@@ -82,15 +82,15 @@ agents/openai.yaml              # Codex skill 界面信息
 ### 安装
 
 ```bash
-git clone https://github.com/Syking-of-Sky/ai-video-prompt-director.git \
-  ~/.codex/skills/ai-video-prompt-director
+git clone https://github.com/Syking-of-Sky/ai-visual-prompt-director.git \
+  ~/.codex/skills/ai-visual-prompt-director
 ```
 
 如果目标目录已经存在，可以更新 `SKILL.md`、`references/` 和 `agents/openai.yaml`。
 
 ## English
 
-`ai-video-prompt-director` is a visual prompt orchestration system for generative image and video creation. It translates creative intent into structured, executable, reusable visual direction across character design, image construction, and cinematic motion.
+`ai-visual-prompt-director` is a visual prompt orchestration system for generative image and video creation. It translates creative intent into structured, executable, reusable visual direction across character design, image construction, and cinematic motion.
 
 > One-line positioning: a unified prompt architecture for image generation, image editing, image-to-video, and composite creative workflows.
 
@@ -124,8 +124,8 @@ For a two-stage request:
 ### Installation
 
 ```bash
-git clone https://github.com/Syking-of-Sky/ai-video-prompt-director.git \
-  ~/.codex/skills/ai-video-prompt-director
+git clone https://github.com/Syking-of-Sky/ai-visual-prompt-director.git \
+  ~/.codex/skills/ai-visual-prompt-director
 ```
 
 ## License

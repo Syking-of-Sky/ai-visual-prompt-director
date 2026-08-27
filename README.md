@@ -6,7 +6,7 @@
 
 `ai-video-prompt-director` 是一个统一的 AI 视觉提示词 skill，整合了：
 
-- V6 图像提示词工程：生图、修图、重绘、超分、细节重建、去除还原、材质增强、场景重构、特效叠加和多图合成
+- 图像提示词工程：生图、修图、重绘、超分、细节重建、去除还原、材质增强、场景重构、特效叠加和多图合成
 - AI Video Prompt Director：图生视频、角色 PV、广告、动画短片、游戏宣传片和镜头脚本
 - 图像到视频复合流程：先建立稳定的角色/场景参考图，再基于该图设计动作、运镜、连续性和声音
 
@@ -14,7 +14,7 @@
 
 - 根据任务自动分流到图像、视频或图像到视频复合流程
 - 从参考图提取角色身份、脸部、发型、服装、配饰、道具、色彩和空间关系
-- 使用 V6 的任务分类、正向操作指令、填空、滑块、结构锚定和精简负面约束
+- 使用图像任务分类、正向操作指令、填空、滑块、结构锚定和精简负面约束
 - 按精确时间码拆分视频镜头，描述景别、视角、动作、表情、运镜、转场和连续性
 - 设计 2D 动画、二次元插画 PV、赛璐璐、材质、色彩、光照、视差和运动节奏
 - 设计环境音、动作拟音、冲击音、转场音和包含 BPM 的非画面内音乐
@@ -48,7 +48,7 @@ non_diegetic_music:
 negative_constraints:
 ```
 
-图像任务根据复杂度选择 V6 的 JSON、JSON+滑块、`//` 注释行或纯文本段落式格式。复合任务分为：
+图像任务根据复杂度选择 图像分支的 JSON、JSON+滑块、`//` 注释行或纯文本段落式格式。复合任务分为：
 
 ```text
 image_generation_prompt:
@@ -60,7 +60,7 @@ image_to_video_prompt:
 
 ```text
 SKILL.md                         # 总路由、共享规则、视频流程和复合流程
-references/image-prompt-v6.md   # V6 图像提示词完整规则
+references/image-prompting.md   # 图像提示词规则
 references/workflow.md          # 图像到视频的阶段交接规则
 agents/openai.yaml              # Codex skill 界面信息
 ```
@@ -81,7 +81,7 @@ git clone https://github.com/Syking-of-Sky/ai-video-prompt-director.git \
 ### Capabilities
 
 - Route requests to image, video, or image-to-video composite workflows
-- Apply the V6 image prompt framework for generation, editing, restoration, enhancement, compositing, and effects
+- Apply the image prompt framework for generation, editing, restoration, enhancement, compositing, and effects
 - Define subject identity, appearance, costume, accessories, props, personality, and reference-image roles
 - Break videos into time-coded shots with actions, expression changes, camera movement, transitions, and continuity
 - Design 2D anime illustration, cel animation, color, lighting, materials, parallax, motion rhythm, ambience, Foley, and music

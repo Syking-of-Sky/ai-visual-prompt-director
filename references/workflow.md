@@ -1,10 +1,10 @@
 # Image-to-Video Workflow
 
-This reference describes the handoff between the V6 image branch and the video branch of `ai-video-prompt-director`.
+This reference describes the handoff between the image branch and the video branch of `ai-video-prompt-director`.
 
 ## Stage 1: Establish the image anchor
 
-Use `image-prompt-v6.md` to create or edit the reference image. Extract identity, silhouette, face, hair, costume construction, accessories, props, palette, lighting direction, and background anchors. Keep the positive operation more prominent than the negative constraints.
+Use `image-prompting.md` to create or edit the reference image. Extract identity, silhouette, face, hair, costume construction, accessories, props, palette, lighting direction, and background anchors. Keep the positive operation more prominent than the negative constraints.
 
 The resulting image is the visual source of truth for Stage 2. If the image is a turnaround, treat its front, side, and back views as one subject.
 

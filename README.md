@@ -4,11 +4,19 @@
 
 ## 中文介绍
 
-`ai-video-prompt-director` 是一套面向生成式视觉创作的提示词编排系统。
+`ai-video-prompt-director` 是一套面向生成式视觉创作的提示词编排系统。它把模糊的创意意图，转译成结构严谨、可执行、可复用的视觉指令，贯通角色设定、画面构建与动态影像表达的完整工作流。
 
-它将模糊的创意意图，转译为结构严谨、逻辑清晰、可执行、可复用的视觉指令，贯通从角色设定、画面构建到动态影像表达的完整创作链路。系统以参考图为视觉锚点，结合主体一致性、构图关系、材质光照、镜头语言、时序节奏与声音设计，帮助创作者稳定地控制生成结果，让每一次创作都从“灵感描述”走向“可制作的视觉方案”。
+> 一句话定位：为图像、图像编辑、图生视频和复合创作提供统一的提示词架构。
 
-无论是打造具有辨识度的角色形象、构建统一的世界观画面，还是制作具有节奏与情绪推进的角色 PV，本 skill 都会根据任务目标自动选择合适的提示词结构，并在图像生成、图像编辑、图生视频与复合创作之间建立清晰的工作流。
+### 一眼看懂
+
+| 工作流 | 适用场景 | 产出形式 |
+|---|---|---|
+| 图像提示词 | 生图、修图、重绘、超分、材质转换、场景重构、多图合成 | 可直接执行的图像提示词 |
+| 视频提示词 | 角色 PV、广告、动画短片、游戏宣传片 | 带时间轴、镜头、连续性和声音设计的分镜提示词 |
+| 图像到视频复合流程 | 先建立参考图，再生成动态影像 | 分阶段提示词与明确交接规则 |
+
+系统以参考图为视觉锚点，结合主体一致性、构图关系、材质光照、镜头语言、时序节奏与声音设计，帮助创作者稳定控制生成结果，让一次创作从“灵感描述”变成“可制作的视觉方案”。
 
 ### 核心能力
 
@@ -30,6 +38,13 @@
 > 先根据角色设定生成一张统一的角色参考图，再基于这张图写一段 15 秒图生视频提示词。
 
 当用户要求“写生图提示词”“优化修图提示词”“写视频生成提示词”“做图生视频提示词”或类似任务时，skill 会自动选择对应分支。
+
+### 工作流
+
+1. 锚定参考图与主体身份
+2. 选择图像、视频或复合分支
+3. 输出可直接执行的结构化提示词
+4. 保持角色、材质、光照、镜头与节奏一致
 
 ### 输出结构
 
@@ -76,6 +91,16 @@ git clone https://github.com/Syking-of-Sky/ai-video-prompt-director.git \
 ## English
 
 `ai-video-prompt-director` is a visual prompt orchestration system for generative image and video creation. It translates creative intent into structured, executable, reusable visual direction across character design, image construction, and cinematic motion.
+
+> One-line positioning: a unified prompt architecture for image generation, image editing, image-to-video, and composite creative workflows.
+
+### At a glance
+
+| Workflow | Best for | Output shape |
+|---|---|---|
+| Image prompts | Generation, editing, restoration, enhancement, materials, scenes, compositing | Ready-to-run image prompts |
+| Video prompts | PVs, ads, animated shorts, game trailers | Time-coded shot prompts with continuity and sound |
+| Image-to-video composite workflows | Build the visual anchor first, then animate it | Stage-based prompts with a clear handoff |
 
 ### Capabilities
 

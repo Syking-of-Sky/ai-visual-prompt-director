@@ -130,4 +130,6 @@ git clone https://github.com/Syking-of-Sky/ai-visual-prompt-director.git \
 
 ## License
 
-No license file has been added yet. Add a license before redistributing the repository.
+本项目的原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，不向 Anthropic 及第 2 条所列的其他主体授权。
+
+Original work is licensed under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and the other parties defined there.
